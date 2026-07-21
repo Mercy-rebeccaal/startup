@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexfero Innovations — Beyond Ideas. Beyond Limits.</title>
+<style>
+  :root{
+    --black:#0b0b0d;
+    --black-2:#141416;
+    --gold:#c9a227;
+    --gold-light:#e6c96a;
+    --cream:#f8f6f1;
+    --ink:#1c1a17;
+    --muted:#6b6459;
+    --line:#e5ddc9;
+    --radius:18px;
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  @font-face{ /* fallback stack only, no external fetch required */ }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- decorative gold rule ---------- */
+  .rule{
+    width:64px; height:3px;
+    background:linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius:2px;
+  }
+  .rule.center{margin:14px auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:70px 0 50px;
+    overflow:hidden;
+    background:
+      radial-gradient(1200px 400px at 15% -10%, rgba(201,162,39,.10), transparent 60%),
+      var(--cream);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:120px;
+    background:linear-gradient(160deg, var(--black) 55%, transparent 56%);
+    opacity:.94;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:70px; top:0; bottom:0; width:14px;
+    background:linear-gradient(180deg, var(--gold-light), var(--gold));
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:start;
+    position:relative;
+    z-index:2;
+  }
+
+  .brand-block{padding-left:40px;}
+
+  .logo-row{display:flex; align-items:center; gap:16px; margin-bottom:8px;}
+
+  .logo-mark{
+    width:74px; height:74px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--gold-light), var(--gold) 55%, #8a6d15);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-weight:700; font-size:30px; color:var(--black);
+    box-shadow:0 8px 24px rgba(201,162,39,.35);
+    flex-shrink:0;
+  }
+
+  .brand-name{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(34px, 5vw, 52px);
+    letter-spacing:4px;
+    color:var(--black);
+  }
+  .brand-sub{
+    font-family:var(--sans);
+    letter-spacing:6px;
+    font-size:13px;
+    color:var(--gold);
+    font-weight:600;
+    margin-top:2px;
+  }
+
+  .tagline{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(20px,2.6vw,28px);
+    margin:22px 0 8px;
+    color:var(--ink);
+  }
+  .tagline-sub{
+    color:var(--muted);
+    font-size:15.5px;
+    max-width:480px;
+  }
+
+  /* contact card */
+  .card{
+    background:linear-gradient(155deg, var(--black-2), var(--black));
+    border:1px solid rgba(201,162,39,.35);
+    border-radius:var(--radius);
+    color:#f2ece0;
+    padding:30px 32px;
+    box-shadow:0 20px 45px rgba(0,0,0,.28);
+  }
+  .card-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .card-row:last-of-type{border-bottom:none;}
+  .card-icon{
+    width:36px; height:36px; border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-size:16px; color:var(--gold-light);
+  }
+  .card-label{
+    font-size:11px; letter-spacing:2px; color:var(--gold-light);
+    font-weight:700; margin-bottom:3px;
+  }
+  .card-value{font-size:14.5px; color:#f5f1e8; line-height:1.5;}
+  .card-value a{color:#f5f1e8; text-decoration:none;}
+  .card-value a:hover{color:var(--gold-light);}
+
+  .qr-box{
+    margin-top:20px;
+    background:#fff;
+    border-radius:10px;
+    padding:14px;
+    width:120px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qr-box canvas, .qr-box svg{width:100%; height:100%;}
+
+  /* ---------- ABOUT / MISSION / VISION / VALUES ---------- */
+  .pillars{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:30px;
+    margin:-30px auto 60px;
+    max-width:1180px;
+    position:relative; z-index:3;
+    padding:44px 10px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.15);
+  }
+  .pillars-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+  }
+  .pillar{
+    padding:0 30px;
+    border-left:1px solid var(--line);
+  }
+  .pillar:first-child{border-left:none;}
+  .pillar-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .pillar-icon{
+    width:42px; height:42px; border-radius:50%;
+    background:var(--black);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold-light); font-size:17px; flex-shrink:0;
+  }
+  .pillar h3{
+    font-family:var(--serif); font-size:16.5px; letter-spacing:1px;
+    font-weight:700; color:var(--ink);
+  }
+  .pillar p{font-size:14px; color:var(--muted);}
+  .pillar ul{list-style:none; font-size:14px; color:var(--muted);}
+  .pillar ul li{margin-bottom:6px; padding-left:16px; position:relative;}
+  .pillar ul li::before{
+    content:"•"; color:var(--gold); position:absolute; left:0; font-weight:700;
+  }
+  .motto-box{
+    margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);
+  }
+  .motto-box .card-icon{border-color:var(--black);}
+
+  /* ---------- SECTION LABEL ---------- */
+  .section{padding:60px 0;}
+  .section-title{
+    display:inline-block;
+    background:var(--black);
+    color:#fff;
+    font-family:var(--serif);
+    letter-spacing:3px;
+    font-size:14px;
+    font-weight:700;
+    padding:12px 30px;
+    border-radius:30px;
+    margin-bottom:34px;
+  }
+  .section-title.gold{color:var(--gold-light);}
+
+  /* ---------- SERVICES ---------- */
+  .services-wrap{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:36px;
+    align-items:start;
+  }
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .service{
+    padding:24px 20px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .services-grid .service:nth-child(3n){border-right:none;}
+  .services-grid .service:nth-child(n+7){border-bottom:none;}
+  .service-num{
+    font-family:var(--serif); color:var(--gold); font-weight:700; font-size:13px;
+  }
+  .service-icon{
+    width:40px; height:40px; border-radius:12px;
+    background:#f4ecd8;
+    display:flex; align-items:center; justify-content:center;
+    font-size:17px; color:var(--black); margin-bottom:10px;
+  }
+  .service h4{font-size:14.5px; font-weight:700; margin-bottom:6px; letter-spacing:.2px;}
+  .service p{font-size:12.8px; color:var(--muted);}
+
+  /* leadership */
+  .leader-card{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:26px; margin-bottom:20px;
+  }
+  .leader{display:flex; gap:14px; align-items:flex-start; margin-bottom:16px;}
+  .avatar{
+    width:54px; height:54px; border-radius:50%;
+    background:linear-gradient(160deg,#2a2a2e, var(--black));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold-light); font-size:22px; flex-shrink:0;
+  }
+  .leader-title{font-size:11px; letter-spacing:2px; color:var(--gold); font-weight:700;}
+  .leader-name{font-family:var(--serif); font-size:17px; font-weight:700;}
+  .leader-desc{font-size:13.3px; color:var(--muted); margin-top:4px;}
+
+  .strengths-card{
+    background:var(--black); color:#f2ece0; border-radius:16px; padding:26px;
+  }
+  .strengths-title{
+    font-family:var(--serif); color:var(--gold-light); font-size:15px;
+    letter-spacing:1px; margin-bottom:16px; font-weight:700;
+  }
+  .strengths-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 20px;}
+  .strengths-grid li{
+    list-style:none; font-size:13px; display:flex; gap:8px; align-items:flex-start;
+  }
+  .strengths-grid li::before{content:"✓"; color:var(--gold-light); font-weight:700;}
+
+  /* ---------- TECH STACK ---------- */
+  .tech-panel{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    display:grid; grid-template-columns:200px repeat(6,1fr);
+  }
+  .tech-lead{
+    background:var(--black); color:#fff; padding:26px 22px;
+    border-radius:16px 0 0 16px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .tech-lead h3{font-family:var(--serif); font-size:19px; line-height:1.3;}
+  .tech-col{padding:22px 18px; border-left:1px solid var(--line);}
+  .tech-col h5{
+    font-size:11.5px; letter-spacing:1.5px; color:var(--gold); font-weight:800; margin-bottom:10px;
+  }
+  .tech-col ul{list-style:none; font-size:13px; color:var(--ink);}
+  .tech-col ul li{margin-bottom:6px; padding-left:12px; position:relative; color:var(--muted);}
+  .tech-col ul li::before{content:"–"; position:absolute; left:0; color:var(--gold);}
+
+  /* ---------- PROCESS ---------- */
+  .process-panel{
+    background:var(--black); border-radius:20px; padding:44px 30px; color:#fff;
+  }
+  .process-title{
+    text-align:center; font-family:var(--serif); letter-spacing:3px; font-size:15px;
+    color:var(--gold-light); font-weight:700; margin-bottom:36px;
+  }
+  .process-track{
+    display:grid; grid-template-columns:repeat(7,1fr); gap:10px; position:relative;
+  }
+  .process-track::before{
+    content:""; position:absolute; top:34px; left:6%; right:6%; height:1px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 12px);
+    z-index:0;
+  }
+  .step{text-align:center; position:relative; z-index:1;}
+  .step-icon{
+    width:68px; height:68px; border-radius:50%;
+    background:var(--black-2); border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px; font-size:24px; color:var(--gold-light);
+  }
+  .step h4{font-size:13.5px; font-weight:700; margin-bottom:4px;}
+  .step p{font-size:11.5px; color:#b9b3a4;}
+
+  /* ---------- HIGHLIGHTS / TRUST / CONNECT ---------- */
+  .bottom-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:24px;
+  }
+  .box{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px;
+  }
+  .box h4{
+    font-family:var(--serif); font-size:14.5px; letter-spacing:1.5px; margin-bottom:20px;
+    text-align:center; color:var(--ink);
+  }
+  .stat-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; text-align:center;}
+  .stat-num{font-family:var(--serif); font-weight:800; font-size:22px; color:var(--gold);}
+  .stat-label{font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.3;}
+
+  .trust-box{text-align:center;}
+  .trust-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--black);
+    color:var(--gold-light); display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px; font-size:22px;
+  }
+  .trust-box p{font-size:13.5px; color:var(--muted);}
+
+  .connect-row{display:flex; gap:12px; align-items:flex-start; margin-bottom:16px;}
+  .connect-row:last-child{margin-bottom:0;}
+  .connect-icon{
+    width:32px; height:32px; border-radius:8px; background:#f4ecd8;
+    display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;
+  }
+  .connect-row div span{display:block; font-size:11px; color:var(--muted);}
+  .connect-row div strong{font-size:13.5px;}
+
+  /* footer */
+  footer{
+    background:var(--black); color:var(--gold-light);
+    text-align:center; padding:24px 20px;
+    font-family:var(--serif); letter-spacing:2px; font-size:14px;
+  }
+  footer .foot-brand{
+    font-size:12px; color:#8f8a7c; margin-top:6px; letter-spacing:1px;
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero::before, .hero::after{display:none;}
+    .brand-block{padding-left:0;}
+    .pillars-grid{grid-template-columns:1fr 1fr; row-gap:30px;}
+    .pillar{border-left:none; border-top:1px solid var(--line); padding-top:24px;}
+    .pillar:nth-child(1), .pillar:nth-child(2){border-top:none; padding-top:0;}
+    .services-wrap{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .services-grid .service:nth-child(2n){border-right:none;}
+    .services-grid .service:nth-child(3n){border-right:1px solid var(--line);}
+    .tech-panel{grid-template-columns:1fr 1fr; }
+    .tech-lead{border-radius:16px 16px 0 0; grid-column:1/-1;}
+    .tech-col:nth-child(2n+1){border-left:none;}
+    .process-track{grid-template-columns:repeat(4,1fr); row-gap:30px;}
+    .process-track::before{display:none;}
+    .bottom-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(5,1fr);}
+  }
+  @media (max-width:600px){
+    .pillars-grid{grid-template-columns:1fr;}
+    .pillar{border-top:1px solid var(--line) !important; padding-top:24px !important;}
+    .pillar:first-child{border-top:none !important;}
+    .services-grid{grid-template-columns:1fr;}
+    .services-grid .service{border-right:none !important;}
+    .strengths-grid{grid-template-columns:1fr;}
+    .process-track{grid-template-columns:repeat(2,1fr);}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .card{padding:22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="brand-block reveal">
+      <div class="logo-row">
+        <div class="logo-mark">N</div>
+        <div>
+          <div class="brand-name">NEXFERO</div>
+          <div class="brand-sub">INNOVATIONS</div>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <p class="tagline">"Beyond Ideas. Beyond Limits."</p>
+      <p class="tagline-sub">Engineering the future with AI, software &amp; digital innovation — helping businesses run with effortless efficiency.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-row">
+        <div class="card-icon">📅</div>
+        <div><div class="card-label">ESTABLISHED</div><div class="card-value">2026</div></div>
+      </div>
+      <div class="card-row">
+        <div class="card-icon">🌐</div>
+        <div><div class="card-label">WEBSITE</div><div class="card-value"><a href="https://www.nexfero.in" target="_blank">www.nexfero.in</a></div></div>
+      </div>
+      <div class="card-row">
+        <div class="card-icon">✉️</div>
+        <div><div class="card-label">EMAIL</div><div class="card-value"><a href="mailto:nexferoinnovations@gmail.com">nexferoinnovations@gmail.com</a></div></div>
+      </div>
+      <div class="card-row">
+        <div class="card-icon">📞</div>
+        <div><div class="card-label">PHONE</div><div class="card-value">+91 9176704463<br>+91 7358364465</div></div>
+      </div>
+      <div class="qr-box" id="qrBox"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ABOUT / MISSION / VISION / VALUES ================= -->
+<div class="wrap">
+  <section class="pillars reveal">
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-head"><div class="pillar-icon">👤</div><h3>ABOUT US</h3></div>
+        <p>Pioneering the boundary of custom software, AI intelligence, and cloud-native architecture to shape a smarter, more productive tomorrow.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head"><div class="pillar-icon">🎯</div><h3>MISSION</h3></div>
+        <p>To accelerate global progress by engineering accessible, resilient, and state-of-the-art technological systems that spark true human potential, helping business operations run with effortless efficiency.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head"><div class="pillar-icon">👁️</div><h3>VISION</h3></div>
+        <p>To stand as the absolute global standard of engineering craftsmanship. We imagine a world where design meets deep compute, ensuring every organization has the technology necessary to create, scale, and thrive.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head"><div class="pillar-icon">💎</div><h3>CORE VALUES</h3></div>
+        <ul>
+          <li>Innovation</li>
+          <li>Integrity</li>
+          <li>Excellence</li>
+        </ul>
+        <div class="motto-box">
+          <div class="pillar-head" style="margin-bottom:6px;"><div class="pillar-icon">⭐</div><h3 style="font-size:14px;">MOTTO</h3></div>
+          <p style="font-style:italic;">Innovate. Inspire. Impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SERVICES + LEADERSHIP ================= -->
+<div class="wrap section">
+  <span class="section-title reveal">OUR SERVICES</span>
+  <div class="services-wrap">
+    <div class="services-grid reveal">
+      <div class="service"><span class="service-num">01</span><div class="service-icon">🎨</div><h4>Branding &amp; Designing</h4><p>Brand identity, logo design, marketing creatives, UI/UX design.</p></div>
+      <div class="service"><span class="service-num">02</span><div class="service-icon">💻</div><h4>Web Designing &amp; Development</h4><p>Corporate websites, e-commerce, CMS, landing pages, portals.</p></div>
+      <div class="service"><span class="service-num">03</span><div class="service-icon">📱</div><h4>Mobile &amp; Web Applications</h4><p>Android, iOS, hybrid apps, SaaS platforms, PWA.</p></div>
+      <div class="service"><span class="service-num">04</span><div class="service-icon">🧠</div><h4>AI/ML &amp; Automation Services</h4><p>AI models, chatbots, intelligent automation, AI integrations.</p></div>
+      <div class="service"><span class="service-num">05</span><div class="service-icon">🛠️</div><h4>Custom Software Solutions</h4><p>ERP, CRM, HRMS, inventory systems with support &amp; maintenance.</p></div>
+      <div class="service"><span class="service-num">06</span><div class="service-icon">📈</div><h4>Business Consulting &amp; Transformation</h4><p>Tech consulting, digital strategy, workflow optimization.</p></div>
+      <div class="service"><span class="service-num">07</span><div class="service-icon">🔗</div><h4>API &amp; Integration Services</h4><p>Payment gateways, cloud APIs, third-party &amp; ERP integrations.</p></div>
+      <div class="service"><span class="service-num">08</span><div class="service-icon">📣</div><h4>Digital Marketing &amp; Multimedia Services</h4><p>SEO, SMM, branding, video editing, graphic design, content creation.</p></div>
+      <div class="service"><span class="service-num">09</span><div class="service-icon">🎓</div><h4>Education Services</h4><p>AI workshops, corporate training, seminar &amp; mentorship programs.</p></div>
+    </div>
+
+    <div class="reveal">
+      <span class="section-title" style="display:block; width:fit-content; margin-bottom:20px;">LEADERSHIP</span>
+      <div class="leader-card">
+        <div class="leader">
+          <div class="avatar">👤</div>
+          <div>
+            <div class="leader-title">FOUNDER &amp; CEO</div>
+            <div class="leader-name">Mr. Karthikeyan J</div>
+            <div class="leader-desc">Visionary entrepreneur driving innovation, digital transformation, and technology excellence.</div>
+          </div>
+        </div>
+        <div class="leader" style="margin-bottom:0;">
+          <div class="avatar">👤</div>
+          <div>
+            <div class="leader-title">CO-FOUNDER</div>
+            <div class="leader-name">Mr. Mohamed Irshath V</div>
+            <div class="leader-desc">Focused on strategic growth, business operations, and technology innovation.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strengths-card">
+        <div class="strengths-title">OUR STRENGTHS</div>
+        <ul class="strengths-grid">
+          <li>Customer-Centric Approach</li>
+          <li>End-to-End Digital Services</li>
+          <li>AI-Driven Innovation</li>
+          <li>Dedicated Support &amp; Maintenance</li>
+          <li>Premium UI/UX Design</li>
+          <li>Modern Technology Stack</li>
+          <li>Scalable Software Architecture</li>
+          <li>Quality-Focused Engineering</li>
+          <li>Fast &amp; Agile Development</li>
+          <li>Business-Oriented Solutions</li>
+          <li>Secure &amp; Reliable Solutions</li>
+          <li>Future-Ready Digital Products</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TECH STACK ================= -->
+<div class="wrap section">
+  <div class="tech-panel reveal">
+    <div class="tech-lead">
+      <h3>TECHNOLOGY<br>STACK</h3>
+    </div>
+    <div class="tech-col">
+      <h5>FRONTEND</h5>
+      <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Bootstrap</li></ul>
+    </div>
+    <div class="tech-col">
+      <h5>BACKEND</h5>
+      <ul><li>Python</li><li>Node.js</li><li>Express.js</li><li>Java</li><li>REST APIs</li></ul>
+    </div>
+    <div class="tech-col">
+      <h5>MOBILE</h5>
+      <ul><li>Flutter</li><li>React Native</li><li>Android</li><li>iOS</li></ul>
+    </div>
+    <div class="tech-col">
+      <h5>AI &amp; DATA</h5>
+      <ul><li>OpenAI APIs</li><li>TensorFlow</li><li>PyTorch</li><li>Scikit-Learn</li><li>LangChain</li><li>Pandas, NumPy</li></ul>
+    </div>
+    <div class="tech-col">
+      <h5>DATABASE</h5>
+      <ul><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Firebase</li><li>Supabase</li></ul>
+    </div>
+    <div class="tech-col">
+      <h5>CLOUD &amp; DEVOPS</h5>
+      <ul><li>AWS</li><li>Microsoft Azure</li><li>Google Cloud</li><li>Docker</li><li>Git, GitHub</li><li>Vercel, Netlify</li></ul>
+    </div>
+    <div class="tech-col">
+      <h5>DESIGN</h5>
+      <ul><li>Figma</li><li>Adobe PS</li><li>Adobe AI</li><li>Canva</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROCESS ================= -->
+<div class="wrap section">
+  <div class="process-panel reveal">
+    <div class="process-title">— OUR DEVELOPMENT PROCESS —</div>
+    <div class="process-track">
+      <div class="step"><div class="step-icon">💡</div><h4>Discover</h4><p>Understand business goals</p></div>
+      <div class="step"><div class="step-icon">🔍</div><h4>Research &amp; Strategy</h4><p>Requirement analysis</p></div>
+      <div class="step"><div class="step-icon">✏️</div><h4>UI/UX Design</h4><p>Wireframes &amp; prototypes</p></div>
+      <div class="step"><div class="step-icon">⚙️</div><h4>Development</h4><p>Agile product engineering</p></div>
+      <div class="step"><div class="step-icon">🛡️</div><h4>Testing &amp; QA</h4><p>Performance • Reliability</p></div>
+      <div class="step"><div class="step-icon">🚀</div><h4>Deployment</h4><p>Cloud &amp; production launch</p></div>
+      <div class="step"><div class="step-icon">🎧</div><h4>Support &amp; Improvement</h4><p>Continuous enhancement</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HIGHLIGHTS / TRUST / CONNECT ================= -->
+<div class="wrap section">
+  <div class="bottom-grid">
+    <div class="box reveal">
+      <h4>OUR HIGHLIGHTS</h4>
+      <div class="stat-grid">
+        <div><div class="stat-num">50+</div><div class="stat-label">Projects Delivered</div></div>
+        <div><div class="stat-num">30+</div><div class="stat-label">Happy Clients</div></div>
+        <div><div class="stat-num">10+</div><div class="stat-label">Technologies Expertise</div></div>
+        <div><div class="stat-num">24/7</div><div class="stat-label">Support &amp; Maintenance</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label">Quality Assurance</div></div>
+      </div>
+    </div>
+
+    <div class="box trust-box reveal">
+      <h4>BUILT ON TRUST</h4>
+      <div class="trust-icon">🛡️</div>
+      <p>We deliver solutions that empower businesses to grow, to innovate, and lead in the digital era.</p>
+    </div>
+
+    <div class="box reveal">
+      <h4>CONNECT WITH US</h4>
+      <div class="connect-row">
+        <div class="connect-icon">🌐</div>
+        <div><span>Website</span><strong>www.nexfero.in</strong></div>
+      </div>
+      <div class="connect-row">
+        <div class="connect-icon">📞</div>
+        <div><span>Phone</span><strong>+91 9176704463 · +91 7358364465</strong></div>
+      </div>
+      <div class="connect-row">
+        <div class="connect-icon">in</div>
+        <div><span>LinkedIn</span><strong>nexferoinnovations@gmail.com</strong></div>
+      </div>
+      <div class="connect-row">
+        <div class="connect-icon">📷</div>
+        <div><span>Instagram</span><strong>@nexfero_innovation</strong></div>
+      </div>
+      <div class="connect-row">
+        <div class="connect-icon">𝕏</div>
+        <div><span>Twitter (X)</span><strong>@Nexfero_14</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  BUILDING INTELLIGENT DIGITAL EXPERIENCES THAT SHAPE TOMORROW.
+  <div class="foot-brand">NEXFERO INNOVATIONS — Beyond Ideas. Beyond Limits.</div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // simple QR-code-like placeholder (generates a scannable-looking pattern deterministically)
+  // For a real scannable QR pointing to the site, this draws a stylized grid; replace with a real QR generator if needed.
+  (function drawQR(){
+    const box = document.getElementById('qrBox');
+    const size = 21; // grid cells
+    const canvas = document.createElement('canvas');
+    const px = 6;
+    canvas.width = size*px;
+    canvas.height = size*px;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#0b0b0d';
+
+    // deterministic pseudo-random pattern seeded from the site URL
+    let seed = 0;
+    const str = "www.nexfero.in";
+    for(let i=0;i<str.length;i++){ seed = (seed*31 + str.charCodeAt(i)) >>> 0; }
+    function rand(){ seed = (seed*1103515245 + 12345) >>> 0; return (seed/4294967295); }
+
+    for(let y=0;y<size;y++){
+      for(let x=0;x<size;x++){
+        // draw finder patterns in corners
+        const inFinder = (x<7 && y<7) || (x>size-8 && y<7) || (x<7 && y>size-8);
+        if(inFinder){
+          const lx = x<7? x : x-(size-7);
+          const ly = y<7? y : y-(size-7);
+          const border = (lx===0||lx===6||ly===0||ly===6);
+          const core = (lx>=2&&lx<=4&&ly>=2&&ly<=4);
+          if(border || core){ ctx.fillRect(x*px,y*px,px,px); }
+        } else {
+          if(rand() > 0.55){ ctx.fillRect(x*px,y*px,px,px); }
+        }
+      }
+    }
+    box.appendChild(canvas);
+  })();
+</script>
+
+</body>
+</html>
